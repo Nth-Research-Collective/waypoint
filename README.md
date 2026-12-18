@@ -18,7 +18,7 @@
 
 </div>
 
-Waypoint computes exact global gap-affine and dual gap-affine alignments of two DNA sequences. It returns the optimal score and a CIGAR. On long reads it is a median 10× faster than BiWFA, the standard exact method, On 50 to 500 kbp HiFi reads with dual-affine scoring, the median is 151×.
+Waypoint computes exact global gap-affine and dual gap-affine alignments of two DNA sequences. It returns the optimal score and a CIGAR. On long reads it is a median 10× faster than BiWFA, the standard exact method. On 50 to 500 kbp HiFi reads with dual-affine scoring, the median is 151×.
 
 |  | Single-affine | Dual-affine |
 |---|---:|---:|
