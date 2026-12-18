@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="100%" height="100%" rx="12" fill="#ffffff"/>
+<text x="24" y="34" font-size="13" fill="#59636e">Median speedup over BiWFA · five fresh seeds, 83 long read pairs per bar</text>
+<text x="24" y="58" font-size="18" font-weight="600" fill="#1f2328">Same optimal score as WFA2 on every pair tested. 11× to 72× faster.</text>
+<line x1="150.0" y1="80" x2="150.0" y2="254" stroke="#d1d9e0"/>
+<text x="150.0" y="272" font-size="12" text-anchor="middle" fill="#59636e">1×</text>
+<line x1="410.0" y1="80" x2="410.0" y2="254" stroke="#59636e" stroke-dasharray="4 4"/>
+<text x="410.0" y="272" font-size="12" text-anchor="middle" fill="#59636e">10×</text>
+<line x1="670.0" y1="80" x2="670.0" y2="254" stroke="#d1d9e0"/>
+<text x="670.0" y="272" font-size="12" text-anchor="middle" fill="#59636e">100×</text>
+<text x="24" y="98" font-size="12" font-weight="600" fill="#3b5bdb">Single-affine</text>
+<text x="138" y="121" font-size="13" text-anchor="end" fill="#59636e">Apple M1 Max</text>
+<rect x="150" y="106" width="289.3" height="22" rx="4" fill="#3b5bdb" fill-opacity="0.85"/>
+<text x="447.3" y="122" font-size="14" font-weight="600" fill="#1f2328" stroke="#ffffff" stroke-width="4" paint-order="stroke">12.96×</text>
+<text x="138" y="153" font-size="13" text-anchor="end" fill="#59636e">x86_64 AVX2</text>
+<rect x="150" y="138" width="270.7" height="22" rx="4" fill="#3b5bdb" fill-opacity="0.85"/>
+<text x="428.7" y="154" font-size="14" font-weight="600" fill="#1f2328" stroke="#ffffff" stroke-width="4" paint-order="stroke">10.99×</text>
+<text x="24" y="182" font-size="12" font-weight="600" fill="#c2620c">Dual-affine</text>
+<text x="138" y="205" font-size="13" text-anchor="end" fill="#59636e">Apple M1 Max</text>
+<rect x="150" y="190" width="482.8" height="22" rx="4" fill="#c2620c" fill-opacity="0.85"/>
+<text x="640.8" y="206" font-size="14" font-weight="600" fill="#1f2328" stroke="#ffffff" stroke-width="4" paint-order="stroke">71.92×</text>
+<text x="138" y="237" font-size="13" text-anchor="end" fill="#59636e">x86_64 AVX2</text>
+<rect x="150" y="222" width="387.8" height="22" rx="4" fill="#c2620c" fill-opacity="0.85"/>
+<text x="545.8" y="238" font-size="14" font-weight="600" fill="#1f2328" stroke="#ffffff" stroke-width="4" paint-order="stroke">31.02×</text>
+</svg>

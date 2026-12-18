@@ -9,18 +9,12 @@ repository-code: "https://github.com/Nth-Research-Collective/waypoint"
 doi: "10.5281/zenodo.25363807"
 url: "https://doi.org/10.5281/zenodo.25363807"
 authors:
-  - family-names: "D'Ambrosio"
-    given-names: "Ian"
-    affiliation: "Nth Research Collective"
-    orcid: "https://orcid.org/0009-0005-8982-2186"
+  - name: "Nth Research Collective"
 preferred-citation:
   type: article
   title: "Waypoint: Exact Gap-Affine DNA Alignment with a 10× Median Speedup over BiWFA on a Mixed Long-Read Benchmark"
   authors:
-    - family-names: "D'Ambrosio"
-      given-names: "Ian"
-      affiliation: "Nth Research Collective"
-      orcid: "https://orcid.org/0009-0005-8982-2186"
+    - name: "Nth Research Collective"
   year: 2026
   month: 12
   doi: "10.5281/zenodo.25363807"
