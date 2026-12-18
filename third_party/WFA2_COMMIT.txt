@@ -1,0 +1,5 @@
+upstream: https://github.com/smarco/WFA2-lib
+version: v2.3
+commit: f2f535b183ef3142c04a1428755dd2008b316ba7
+date: 2026-12-10T09:01:55Z
+archive_sha256: f21beb1750d312944cc943272ad4731047b11bdf559adee6f9b7f0f88537a671

@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use Waypoint in your work, please cite the software and Zenodo publication below."
+type: software
+title: "Waypoint: Exact Gap-Affine DNA Alignment with a 10x Median Speedup over BiWFA on a Mixed Long-Read Benchmark"
+version: "0.1.0"
+date-released: "2026-12-17"
+license: MIT
+repository-code: "https://github.com/Nth-Research-Collective/waypoint"
+doi: "10.5281/zenodo.25363807"
+url: "https://doi.org/10.5281/zenodo.25363807"
+authors:
+  - family-names: "D'Ambrosio"
+    given-names: "Ian"
+    affiliation: "Nth Research Collective"
+    orcid: "https://orcid.org/0009-0005-8982-2186"
+preferred-citation:
+  type: article
+  title: "Waypoint: Exact Gap-Affine DNA Alignment with a 10× Median Speedup over BiWFA on a Mixed Long-Read Benchmark"
+  authors:
+    - family-names: "D'Ambrosio"
+      given-names: "Ian"
+      affiliation: "Nth Research Collective"
+      orcid: "https://orcid.org/0009-0005-8982-2186"
+  year: 2026
+  month: 12
+  doi: "10.5281/zenodo.25363807"
+  url: "https://doi.org/10.5281/zenodo.25363807"
+  publisher:
+    name: "Zenodo"

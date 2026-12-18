@@ -1,0 +1,10 @@
+build/
+bin/
+dist_stage/
+waypoint-bench.csv
+*.o
+*.a
+.DS_Store
+third_party/WFA2-lib/bin/
+third_party/WFA2-lib/build/
+third_party/WFA2-lib/lib/

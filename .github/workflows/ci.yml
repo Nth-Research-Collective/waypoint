@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    name: Linux ${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-latest
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify frozen Rev17 checksums
+        run: |
+          cd core
+          sha256sum -c REV17_CHECKSUMS.sha256
+
+      - name: Build and install
+        run: |
+          make -j4
+          sudo make install PREFIX=/usr/local
+          waypoint --version
+          waypoint-biwfa --version
+
+      - name: Verify x86_64 AVX2 and baseline CPU guard ISA
+        if: matrix.arch == 'x86_64'
+        run: |
+          python3 - <<'EOF'
+          import re, subprocess as sp
+          g = sp.check_output(['objdump', '-d', 'build/cpu_guard.o'], text=True)
+          g_ymm = len(re.findall(r'\b[yz]mm[0-9]+\b', g))
+          assert g_ymm == 0, f'cpu_guard.o has {g_ymm} AVX/YMM refs'
+          w = sp.check_output(['objdump', '-d', '/usr/local/bin/waypoint'], text=True)
+          w_ymm = len(re.findall(r'\bymm[0-9]+\b', w))
+          w_zmm = len(re.findall(r'\bzmm[0-9]+\b|\{%k[0-7]\}|\b[xy]mm(1[6-9]|2[0-9]|3[01])\b', w))
+          assert w_ymm > 0 and w_zmm == 0, f'waypoint ISA error: ymm={w_ymm} avx512={w_zmm}'
+          print(f'ISA_OK cpu_guard_ymm={g_ymm} waypoint_ymm={w_ymm} waypoint_avx512={w_zmm}')
+          EOF
+
+      - name: Run CPU guard and CLI tests against installed binaries
+        run: |
+          make test-cpu-guard test-cli \
+            WAYPOINT_BIN=/usr/local/bin/waypoint \
+            BIWFA_BIN=/usr/local/bin/waypoint-biwfa
+
+      - name: Run 100,000-pair exactness fuzz against installed binaries
+        run: |
+          make test-fuzz \
+            WAYPOINT_BIN=/usr/local/bin/waypoint \
+            BIWFA_BIN=/usr/local/bin/waypoint-biwfa
+
+      - name: Run all 12 frozen Rev17 suites
+        run: make test-frozen
+
+      - name: Smoke-test installed waypoint align and bench outside build directory
+        run: |
+          mkdir -p /tmp/wp_ci_user
+          cp -r examples /tmp/wp_ci_user/
+          cd /tmp/wp_ci_user
+          waypoint align --json examples/pair_a.fa examples/pair_b.fa > align.json
+          waypoint bench --reps 3 --out bench_single.csv examples/sample_a.fa examples/sample_b.fa
+          waypoint bench --dual --reps 3 --out bench_dual.csv --tsv examples/sample_pairs.tsv
